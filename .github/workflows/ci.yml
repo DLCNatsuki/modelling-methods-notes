@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Smoke test — decay model selection
+        run: python code/decay_model_selection.py
+
+      - name: Smoke test — bootstrap root CI
+        run: python code/bootstrap_root_ci.py
+
+      - name: Smoke test — entropy weights
+        run: python code/entropy_weights.py
+
+      - name: Smoke test — LOO vs single split
+        run: python code/loo_small_sample.py
+
+      - name: CLI sanity — number audit
+        run: python code/number_audit.py --help
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check internal links in Markdown
+        run: |
+          python - <<'PY'
+          import re, pathlib, sys
+
+          root = pathlib.Path(".")
+          bad = []
+          for md in root.rglob("*.md"):
+              text = md.read_text(encoding="utf-8")
+              for link in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
+                  if link.startswith(("http://", "https://", "#")):
+                      continue
+                  target = (md.parent / link.split("#")[0]).resolve()
+                  if not target.exists():
+                      bad.append(f"{md}: {link}")
+
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("all internal links OK")
+          PY
+
+      - name: Check every method file is indexed in README
+        run: |
+          python - <<'PY'
+          import pathlib, sys
+
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          missing = [
+              p.name for p in sorted(pathlib.Path("methods").glob("[0-9][0-9]-*.md"))
+              if p.name not in readme
+          ]
+          if missing:
+              print("not indexed:", missing)
+              sys.exit(1)
+          print("all method files indexed")
+          PY

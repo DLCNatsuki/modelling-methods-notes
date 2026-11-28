@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If these notes help you, cite them as below."
+title: "Modelling Methods Notes"
+abstract: "Twelve small, reusable methods for quantitative analysis: structural missingness, small-sample tests, leave-one-out validation, curve-family selection, bootstrap propagation to roots, entropy weighting, multiplicative indices, elasticity, survival analysis, unit-of-analysis bias, sensitivity shortcuts, and reproducible pipelines."
+authors:
+  - family-names: "Yu"
+    given-names: "Yangze"
+    alias: "DLCNatsuki"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/DLCNatsuki/modelling-methods-notes"
+keywords:
+  - statistics
+  - methodology
+  - bootstrap
+  - small-sample
+  - reproducibility

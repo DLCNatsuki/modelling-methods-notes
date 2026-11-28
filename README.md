@@ -1,5 +1,8 @@
 # 建模方法笔记 · Modelling Methods Notes
 
+[![CI](https://github.com/DLCNatsuki/modelling-methods-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/DLCNatsuki/modelling-methods-notes/actions/workflows/ci.yml)
+[English](README.en.md)
+
 十二个在做定量分析时反复用到的小方法，写成「什么时候用 → 怎么做 → 陷阱 → 示例」。
 没有宏大叙事，都是能在半小时内落地的东西。
 
@@ -9,6 +12,7 @@
 
 | # | 方法 | 解决什么问题 | 适用条件 |
 |---|---|---|---|
+| [00](methods/00-index.md) | 决策索引：遇到什么情况查哪一条 | 不想通读 12 篇时 | 任何时候 |
 | [01](methods/01-structural-missing-as-feature.md) | 结构性缺失当作特征 | 缺失值不是随机丢失，而是"不存在" | 缺失与类别/目标相关 |
 | [02](methods/02-small-sample-nonparametric.md) | 小样本非参数检验 + 效应量 + 多重校正 | 组不平衡、方差不齐、n 很小 | n < 200，3 组以上 |
 | [03](methods/03-loo-vs-split.md) | 留一交叉验证代替单次划分 | 划分一次的结果方差太大 | n < 200 |
