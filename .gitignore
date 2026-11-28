@@ -1,0 +1,10 @@
+﻿# 忽略
+__pycache__/
+*.pyc
+.venv/
+paper_text.txt
+*.pdf
+!assets/*.pdf
+# 系统
+.DS_Store
+Thumbs.db
